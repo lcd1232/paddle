@@ -70,7 +70,7 @@ type webhookHistoryResponse struct {
 }
 
 // WebhookHistory returns a page of the alerts sent in the last 90 days.
-// For more - https://developer.paddle.com/api-reference/b3A6MzA3NDQ3MTM-get-webhook-history
+// For more - https://classic.paddle.com/api-reference/reference/alert-api/ (Get Webhook History)
 func (c *Client) WebhookHistory(ctx context.Context, request WebhookHistoryRequest) (*WebhookHistoryResponse, error) {
 	body := webhookHistoryRequest{
 		Page:          request.Page,

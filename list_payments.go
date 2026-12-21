@@ -60,7 +60,7 @@ type listPaymentsResponse struct {
 }
 
 // ListPayments lists subscription payments. Paddle returns at most 500 of them, so narrow From and To.
-// For more - https://developer.paddle.com/classic/api-reference/80462f27b2011-list-payments
+// For more - https://classic.paddle.com/api-reference/reference/subscription-api/ (List Payments)
 func (c *Client) ListPayments(ctx context.Context, request ListPaymentsRequest) ([]Payment, error) {
 	body := listPaymentsRequest{
 		SubscriptionID: request.SubscriptionID,

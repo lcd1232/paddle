@@ -32,7 +32,7 @@ type refundPaymentResponse struct {
 }
 
 // RefundPayment requests a refund, which Paddle reviews before the refund webhook arrives.
-// For more - https://developer.paddle.com/api-reference/a46e727d18db9-refund-payment
+// For more - https://classic.paddle.com/api-reference/reference/product-api/ (Refund Payment)
 func (c *Client) RefundPayment(ctx context.Context, request RefundPaymentRequest) (refundRequestID int64, err error) {
 	if request.OrderID == "" {
 		return 0, errors.New("paddle: order_id is required")
