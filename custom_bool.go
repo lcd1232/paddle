@@ -3,6 +3,7 @@ package paddle
 import (
 	"reflect"
 	"strconv"
+	"strings"
 
 	"github.com/pkg/errors"
 )
@@ -12,6 +13,16 @@ type customBool bool
 func (cb *customBool) UnmarshalText(text []byte) error {
 	s := string(text)
 	b, err := parseBool(s)
+	if err != nil {
+		return errors.WithStack(err)
+	}
+	*cb = customBool(b)
+	return nil
+}
+
+// UnmarshalJSON accepts booleans and 0/1, quoted or not: Paddle sends both.
+func (cb *customBool) UnmarshalJSON(data []byte) error {
+	b, err := parseBool(strings.Trim(string(data), `"`))
 	if err != nil {
 		return errors.WithStack(err)
 	}

@@ -74,3 +74,33 @@ func TestParseBool(t *testing.T) {
 	_, err := parseBool("s")
 	require.Error(t, err)
 }
+
+func TestCustomBoolUnmarshalJSON(t *testing.T) {
+	for _, tc := range []struct {
+		name    string
+		data    string
+		want    customBool
+		wantErr bool
+	}{
+		{name: "true", data: `true`, want: true},
+		{name: "false", data: `false`, want: false},
+		{name: "one", data: `1`, want: true},
+		{name: "zero", data: `0`, want: false},
+		{name: "quoted one", data: `"1"`, want: true},
+		{name: "quoted zero", data: `"0"`, want: false},
+		{name: "garbage", data: `"yes please"`, wantErr: true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			var got customBool
+
+			err := got.UnmarshalJSON([]byte(tc.data))
+
+			if tc.wantErr {
+				require.Error(t, err)
+				return
+			}
+			require.NoError(t, err)
+			assert.Equal(t, tc.want, got)
+		})
+	}
+}

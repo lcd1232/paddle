@@ -50,3 +50,10 @@ func customTimeEncoder(value reflect.Value) string {
 	}
 	return t.UTC().Format(timeLayout)
 }
+
+func toCustomTime(t time.Time) customTime {
+	if t.IsZero() {
+		return 0
+	}
+	return customTime(t.Unix())
+}

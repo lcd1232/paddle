@@ -1,0 +1,25 @@
+{
+  "success": true,
+  "response": [
+    {
+      "id": 171790968,
+      "subscription_id": 38250401,
+      "amount": 178.8,
+      "currency": "TRY",
+      "payout_date": "2026-11-02",
+      "is_paid": 1,
+      "is_one_off_charge": false,
+      "receipt_url": "https://example.com/r/1"
+    },
+    {
+      "id": 171790969,
+      "subscription_id": 38250401,
+      "amount": "4.99",
+      "currency": "USD",
+      "payout_date": "2026-12-02",
+      "is_paid": 0,
+      "is_one_off_charge": true,
+      "receipt_url": ""
+    }
+  ]
+}
